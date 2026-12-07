@@ -93,6 +93,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - The mod page test expected every mod to say "Built in", so the first community mod could never pass it: community mods must be source only. The test now expects the built-in text for built-in mods and the "No install command listed" text for the rest.
 - The site told readers to start Claude Code with `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1`. Mods are on by default from v2.1.287 in the terminal and v2.1.286 in the Desktop app, and the variable is ignored, so the Learn pages, the starter's `test:starter` script and the "early access" wording now say so. Getting Started opens with asking Claude for a mod, and `/learn/` links the ten official mod docs pages and adds where mods run and the six built-in mods.
 
+### Removed
+
+- The Open Agent API community listing (`open-agent-api-catalog`). Its publisher's GitHub account and both linked repositories now return 404, so the install commands no longer work and the catalog link checks failed.
+
 ### Security
 
 - Marketplace pins are guarded: the schema refuses `.` and `..` as repository or path parts, the build fails unless a pin installs from the folder its listing shows, and CI fails a contributor's pull request that changes `src/data/marketplace.json` (advisory, like the other path guard; code-owner review on `main` is the real gate).
