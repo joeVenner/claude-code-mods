@@ -44,6 +44,7 @@ const V2_1_334_SLUG = "claude-code-2-1-334-full-panes-hooks";
 const V2_1_335_SLUG = "claude-code-2-1-335-interrupt-hook";
 const V2_1_336_SLUG = "claude-code-2-1-336-process-open-validate";
 const V2_1_337_SLUG = "claude-code-2-1-337-plugin-install-mod-cards";
+const V2_1_339_SLUG = "claude-code-2-1-339-model-complete-plugins";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1251,5 +1252,75 @@ const V2_1_337: Article = {
   ],
 };
 
+const V2_1_339: Article = {
+  slug: V2_1_339_SLUG,
+  title: "v2.1.339: model.complete, plugin changes",
+  description:
+    "Claude Code v2.1.339 (December 7, 2026) extends $.model.complete for mods, changes plugin installs and edits, and warns that auto mode's safety check is ending.",
+  headline: "Claude Code v2.1.339: $.model.complete gains messages and from, plugin install and edit changes, and an auto mode warning",
+  publishedAt: "2026-12-08",
+  updatedAt: "2026-12-08",
+  checkedAgainstVersion: "2.1.339",
+  relatedSlugs: [V2_1_337_SLUG, V2_1_336_SLUG],
+  sections: [
+    {
+      id: "model-complete",
+      title: "More options for $.model.complete",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.339 changelog (December 7, 2026) says mods can now pass messages, tools and a `from` option to `$.model.complete` and `$.model.stream`. Per the changelog, `from` continues a conversation from its cached prefix.",
+        },
+        {
+          kind: "paragraph",
+          text: "The mods reference lists `maxTokens` for `$.model.complete` as 1024 by default, up to 64,000 or the model's output limit. The changelog also says a mod's own code now runs without a JIT, so heavy computation takes longer.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.modsReference],
+    },
+    {
+      id: "plugins",
+      title: "Plugin installs and edits",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, `/plugin install <name>@<marketplace>` now installs at user scope as soon as you type it, instead of opening the details screen. Open sessions load newly installed plugins on their own, without asking and without `/reload-plugins`.",
+        },
+        {
+          kind: "paragraph",
+          text: "Edits to a plugin loaded from a local marketplace folder now ask first in default and accept edits modes.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.pluginsOrg],
+    },
+    {
+      id: "auto-mode-hooks",
+      title: "Auto mode safety check and HTTP hooks",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog says Claude Code now warns that auto mode's built-in safety check is ending, in sessions that connect to Anthropic directly or through a gateway and do not get the server-side check that replaces it. A second warning describes what will change for hooks that edit tool input once that check ends. The changelog does not give a date, so read the warnings in your own sessions.",
+        },
+        {
+          kind: "paragraph",
+          text: "It also says HTTP hooks sent behind a company proxy with the Bash sandbox on now need each hook's host listed in `sandbox.network.allowedDomains`.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference],
+    },
+    {
+      id: "code-mode",
+      title: "Code Mode additions",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, Remote Control, `/background` and `/fork` were added to Code Mode, and resuming a Code Mode session where Code Mode is off usually moves it to the ordinary tools for good. The Code Mode docs page still lists Remote Control and background sessions as unavailable, so check the [Code Mode page](https://code.claude.com/docs/en/code-mode) before relying on them. Code Mode is experimental.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.codeMode],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339];
