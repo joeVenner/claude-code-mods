@@ -28,6 +28,9 @@ const SOURCES = {
   approvals: { label: "Claude Approvals", href: `${DOCS}/approvals` },
   hostMarketplace: { label: "Host and maintain a marketplace", href: `${DOCS}/plugins/host-marketplace` },
   skills: { label: "Extend Claude with skills", href: `${DOCS}/skills` },
+  permissionModes: { label: "Choose a permission mode", href: `${DOCS}/permission-modes` },
+  autoModeConfig: { label: "Configure auto mode", href: `${DOCS}/auto-mode-config` },
+  managedSettings: { label: "Deploy managed settings", href: `${DOCS}/managed-settings` },
   pluginsOrg: { label: "Manage plugins for your organization", href: `${DOCS}/plugins/org` },
 } as const satisfies Record<string, ArticleSource>;
 
@@ -45,6 +48,7 @@ const V2_1_335_SLUG = "claude-code-2-1-335-interrupt-hook";
 const V2_1_336_SLUG = "claude-code-2-1-336-process-open-validate";
 const V2_1_337_SLUG = "claude-code-2-1-337-plugin-install-mod-cards";
 const V2_1_339_SLUG = "claude-code-2-1-339-model-complete-plugins";
+const V2_1_340_SLUG = "claude-code-2-1-340-mv-prompts-skill-limit";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1322,5 +1326,64 @@ const V2_1_339: Article = {
   ],
 };
 
+const V2_1_340: Article = {
+  slug: V2_1_340_SLUG,
+  title: "v2.1.340: mv prompts, 64 KB skill limit",
+  description:
+    "Claude Code v2.1.340 (December 8, 2026): accept edits mode asks before every mv, frontmatter over 64 KB will not load, and self-hosted runners change.",
+  headline: "Claude Code v2.1.340: mv prompts in accept edits mode, a 64 KB frontmatter limit and a self-hosted runner change",
+  publishedAt: "2026-12-09",
+  updatedAt: "2026-12-09",
+  checkedAgainstVersion: "2.1.340",
+  relatedSlugs: [V2_1_339_SLUG, V2_1_337_SLUG],
+  sections: [
+    {
+      id: "mv-prompts",
+      title: "Accept edits mode asks before mv",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.340 changelog (December 8, 2026) says accept edits mode now asks before every `mv`. Per the changelog, headless, background and scheduled runs need an allow rule such as `Bash(mv *)`, so check any unattended run that moves files.",
+        },
+        {
+          kind: "paragraph",
+          text: "It also says auto mode blocks browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.permissionModes, SOURCES.autoModeConfig],
+    },
+    {
+      id: "frontmatter-limit",
+      title: "Frontmatter over 64 KB will not load",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, skills, commands and agents from a project or plugin will not load if their frontmatter is over 64 KB, and `/status` names the file.",
+        },
+        {
+          kind: "paragraph",
+          text: "On Windows, the changelog says Bash commands now treat backslashes to match Git Bash, so check skills and instructions for commands with two consecutive backslashes.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.skills],
+    },
+    {
+      id: "admin",
+      title: "Admin and plugin changes",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog lists a `lockedEffortLevel` managed setting so admins can lock the effort level, and warnings when an organization-configured plugin cannot be installed. It also says most edits to a marketplace listing from third-party marketplaces reach users only with a new version or a reinstall.",
+        },
+        {
+          kind: "paragraph",
+          text: "Breaking, per the changelog: self-hosted runner sessions now use the cloud provider and sign-in command in `managed-settings.json`, so delete any you do not want before updating. The 2.1.340 entry lists no hook or mod API changes.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.managedSettings, SOURCES.hostMarketplace],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340];
