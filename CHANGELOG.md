@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Added
 
+- An article on Claude Code v2.1.341 (December 9, 2026): sandboxed commands no longer reading saved SSH and cloud logins by default (`sandbox.credentials.preset`, `sandbox.filesystem.allowRead`), the `customHeadersHelper` setting and the Windows warning about `PreToolUse` hooks that double backslashes, checked against v2.1.341 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.340 (December 8, 2026): accept edits mode asking before every `mv`, the 64 KB frontmatter limit for skills, commands and agents, the `lockedEffortLevel` managed setting and the self-hosted runner change, checked against v2.1.340 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.339 (December 7, 2026): `$.model.complete` and `$.model.stream` gaining messages, tools and `from`, `/plugin install <name>@<marketplace>` installing at user scope, the warning that auto mode's built-in safety check is ending, and Code Mode additions, checked against v2.1.339 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.337 (December 4, 2026): `/plugin install` from a git address, picture cards and scrolling panes for mods, the `built_in` field on MCP server details in hooks, and "Run in background" for skills, checked against v2.1.337 and citing Anthropic's docs per section.

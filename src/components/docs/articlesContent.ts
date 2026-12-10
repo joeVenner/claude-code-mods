@@ -31,6 +31,7 @@ const SOURCES = {
   permissionModes: { label: "Choose a permission mode", href: `${DOCS}/permission-modes` },
   autoModeConfig: { label: "Configure auto mode", href: `${DOCS}/auto-mode-config` },
   managedSettings: { label: "Deploy managed settings", href: `${DOCS}/managed-settings` },
+  sandboxing: { label: "Sandboxing", href: `${DOCS}/sandboxing` },
   pluginsOrg: { label: "Manage plugins for your organization", href: `${DOCS}/plugins/org` },
 } as const satisfies Record<string, ArticleSource>;
 
@@ -49,6 +50,7 @@ const V2_1_336_SLUG = "claude-code-2-1-336-process-open-validate";
 const V2_1_337_SLUG = "claude-code-2-1-337-plugin-install-mod-cards";
 const V2_1_339_SLUG = "claude-code-2-1-339-model-complete-plugins";
 const V2_1_340_SLUG = "claude-code-2-1-340-mv-prompts-skill-limit";
+const V2_1_341_SLUG = "claude-code-2-1-341-sandbox-logins-pretooluse";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1385,5 +1387,64 @@ const V2_1_340: Article = {
   ],
 };
 
+const V2_1_341: Article = {
+  slug: V2_1_341_SLUG,
+  title: "v2.1.341: sandbox logins, header helper",
+  description:
+    "Claude Code v2.1.341 (December 9, 2026): sandboxed commands no longer read saved logins by default, plus customHeadersHelper and a Windows hook note.",
+  headline: "Claude Code v2.1.341: sandboxed commands stop reading saved logins, customHeadersHelper and a Windows PreToolUse hook warning",
+  publishedAt: "2026-12-10",
+  updatedAt: "2026-12-10",
+  checkedAgainstVersion: "2.1.341",
+  relatedSlugs: [V2_1_340_SLUG, V2_1_339_SLUG],
+  sections: [
+    {
+      id: "sandbox-logins",
+      title: "Sandboxed commands skip saved logins",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.341 changelog (December 9, 2026) says sandboxed commands no longer read saved SSH, cloud and similar logins by default. Per the changelog, you can allow one with `sandbox.filesystem.allowRead`, or allow all of them by setting `sandbox.credentials.preset` to `\"none\"`. If a sandboxed command that used `~/.ssh` or `~/.aws` now fails, this is the first place to look.",
+        },
+        {
+          kind: "paragraph",
+          text: "For Claude Desktop admins, the changelog says hiding saved logins is paused in Desktop in most cases, and that keeping access means setting `sandbox.credentials.preset` to `\"none\"` in managed settings. The sandboxing page lists the hidden locations and the settings that control them.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.sandboxing, SOURCES.managedSettings],
+    },
+    {
+      id: "windows-hook",
+      title: "Windows: remove doubling PreToolUse hooks",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, on Windows, Bash now refuses most commands whose backslashes a `PreToolUse` hook doubled. It says to remove such a hook: since v2.1.340 it is not needed, and it can make `rm` delete the wrong files. If you wrote a hook to double backslashes for Git Bash, check it now.",
+        },
+        {
+          kind: "paragraph",
+          text: "The changelog also says Windows Bash commands now ask before they write, move or delete shortcuts (`.lnk`) and system files.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference],
+    },
+    {
+      id: "headers-and-prompts",
+      title: "customHeadersHelper and other changes",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog lists `customHeadersHelper`, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token. It also lists faster `/compact`, auto-compact and `/rewind`, and faster plugin loading when you have many plugins.",
+        },
+        {
+          kind: "paragraph",
+          text: "Other changes the changelog lists: key hints in dialogs are now lower case, such as `enter to confirm`, so update any script that looks for the old text; MCP sign-in can be pinned to one port with `--callback-port`; and auto mode now tells Claude to stop only the programs it started, unless you ask it to stop another. The 2.1.341 entry lists no new mod API or hook event.",
+        },
+      ],
+      sources: [SOURCES.changelog],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341];
