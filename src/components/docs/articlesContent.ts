@@ -51,6 +51,7 @@ const V2_1_337_SLUG = "claude-code-2-1-337-plugin-install-mod-cards";
 const V2_1_339_SLUG = "claude-code-2-1-339-model-complete-plugins";
 const V2_1_340_SLUG = "claude-code-2-1-340-mv-prompts-skill-limit";
 const V2_1_341_SLUG = "claude-code-2-1-341-sandbox-logins-pretooluse";
+const V2_1_345_SLUG = "claude-code-2-1-345-hook-model-auto-mode";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1446,5 +1447,64 @@ const V2_1_341: Article = {
   ],
 };
 
+const V2_1_345: Article = {
+  slug: V2_1_345_SLUG,
+  title: "v2.1.345: hook model field, auto mode",
+  description:
+    "Claude Code v2.1.345 (December 10, 2026): hooks now receive model and context window size, auto mode ignores skill hook approvals, plus breaking changes.",
+  headline: "Claude Code v2.1.345: hooks receive the model and context window size, auto mode stops trusting skill hook approvals",
+  publishedAt: "2026-12-11",
+  updatedAt: "2026-12-11",
+  checkedAgainstVersion: "2.1.345",
+  relatedSlugs: [V2_1_341_SLUG, V2_1_340_SLUG],
+  sections: [
+    {
+      id: "hook-fields",
+      title: "Hooks receive model and context size",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.345 changelog (December 10, 2026) says tool, permission and Stop hooks now receive `model` and `context_window.context_window_size`. If you write a hook that logs or limits work by model, the [hooks reference](https://code.claude.com/docs/en/hooks) lists the input each event gets.",
+        },
+        {
+          kind: "paragraph",
+          text: "The changelog also lists new OpenTelemetry data: `canonical_model`, per-request cost and context window size, and an event for plugins that fail to load.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference],
+    },
+    {
+      id: "auto-mode",
+      title: "Auto mode ignores skill hook approvals",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, auto mode now ignores approvals from skill, command and agent hooks. Settings hooks and plugin hooks can still approve. Sandboxed Bash is checked like any other command, so `sandbox.autoAllowBashIfSandboxed` no longer approves it in auto mode.",
+        },
+        {
+          kind: "paragraph",
+          text: "The changelog lists two new managed settings: `permissions.webFetchAllowRulesSkipAsk`, so allowed sites are fetched without asking, and `sandbox.allowManagedExcludedCommandsOnly`, so only admins can exclude commands from the sandbox.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.autoModeConfig, SOURCES.managedSettings],
+    },
+    {
+      id: "breaking",
+      title: "Breaking changes to check",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog marks as breaking, since 2.1.283, that managed `sandbox` settings with invalid values are no longer ignored: they can restrict commands or stop startup, and `claude doctor` lists most of them. For the self-hosted runner it lists custom `git` wrappers that block unknown commands, `--base-dir` edit limits on macOS and Linux, a `--hooks-dir` startup timeout of 60 seconds, and a wrapper's `--system-prompt` now adding to the server's prompt.",
+        },
+        {
+          kind: "paragraph",
+          text: "Also listed: `/release-notes` is now `/changelog` (the old name still works), and `claude login` and `claude logout` now point to `claude auth login` and `claude auth logout`. The 2.1.345 entry lists no new mod API or hook event.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.managedSettings, SOURCES.sandboxing],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345];
