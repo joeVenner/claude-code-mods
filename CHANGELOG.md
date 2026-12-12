@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Added
 
+- An article on Claude Code v2.1.346 (December 11, 2026): auto mode checking edits to scripts run by `PreToolUse` and `PermissionRequest` hooks, the breaking Linux sandbox change for `bwrap` and `socat`, `sandbox.allowNewRepositories` and the new OpenTelemetry settings, checked against v2.1.346 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.345 (December 10, 2026): `model` and `context_window.context_window_size` in tool, permission and Stop hooks, auto mode ignoring skill, command and agent hook approvals, and the breaking changes for managed `sandbox` settings and the self-hosted runner, checked against v2.1.345 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.341 (December 9, 2026): sandboxed commands no longer reading saved SSH and cloud logins by default (`sandbox.credentials.preset`, `sandbox.filesystem.allowRead`), the `customHeadersHelper` setting and the Windows warning about `PreToolUse` hooks that double backslashes, checked against v2.1.341 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.340 (December 8, 2026): accept edits mode asking before every `mv`, the 64 KB frontmatter limit for skills, commands and agents, the `lockedEffortLevel` managed setting and the self-hosted runner change, checked against v2.1.340 and citing Anthropic's docs per section.
