@@ -52,6 +52,7 @@ const V2_1_339_SLUG = "claude-code-2-1-339-model-complete-plugins";
 const V2_1_340_SLUG = "claude-code-2-1-340-mv-prompts-skill-limit";
 const V2_1_341_SLUG = "claude-code-2-1-341-sandbox-logins-pretooluse";
 const V2_1_345_SLUG = "claude-code-2-1-345-hook-model-auto-mode";
+const V2_1_346_SLUG = "claude-code-2-1-346-sandbox-bwrap-hook-scripts";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1506,5 +1507,67 @@ const V2_1_345: Article = {
   ],
 };
 
+const V2_1_346: Article = {
+  slug: V2_1_346_SLUG,
+  title: "v2.1.346: sandbox, hook scripts, OTEL",
+  description:
+    "Claude Code v2.1.346 (December 11, 2026): auto mode checks hook script edits, a breaking Linux sandbox change, sandbox.allowNewRepositories and OpenTelemetry additions.",
+  headline: "Claude Code v2.1.346: auto mode checks edits to hook scripts, the Linux sandbox uses your system bwrap and socat",
+  publishedAt: "2026-12-12",
+  updatedAt: "2026-12-12",
+  checkedAgainstVersion: "2.1.346",
+  relatedSlugs: [V2_1_345_SLUG, V2_1_341_SLUG],
+  sections: [
+    {
+      id: "auto-mode-hook-scripts",
+      title: "Auto mode checks hook script edits",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.346 changelog (December 11, 2026) says auto mode now checks Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run. If a hook points at a script in your project, an edit to that script is now reviewed by auto mode. The [hooks reference](https://code.claude.com/docs/en/hooks) describes both events.",
+        },
+        {
+          kind: "paragraph",
+          text: "The changelog also says `claude -p` with text or JSON output now exits with status 1, not 0, when a skill or custom command cannot build its prompt, for example when its shell command fails. A script that wraps `claude -p` may now see a failure it did not see before.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference, SOURCES.autoModeConfig],
+    },
+    {
+      id: "sandbox",
+      title: "Sandbox changes, one of them breaking",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "On Linux, the changelog marks as breaking that the sandbox now starts your system's `bwrap` and `socat` even if other copies come first on `PATH`. Managed `sandbox.bwrapPath` and `sandbox.socatPath` pick other ones.",
+        },
+        {
+          kind: "list",
+          items: [
+            "New on macOS: `sandbox.allowNewRepositories` lets sandboxed commands clone or create git repositories inside your project.",
+            "On macOS and Linux the sandbox now keeps Claude Code's own program read-only. If your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.sandboxing, SOURCES.managedSettings],
+    },
+    {
+      id: "telemetry-and-mcp",
+      title: "OpenTelemetry, MCP and plugin changes",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "For OpenTelemetry, the changelog lists `OTEL_LOG_SYSTEM_PROMPTS` (custom and appended system prompts on trace spans, off by default), `error.type`, request settings and tool names on spans, and `OTEL_LOG_TOOL_DETAILS` now adding the names of the tools offered to the model. Failed turns now have the status error, so check dashboards and alerts that count it. Requests through an LLM gateway now carry `cc_entrypoint` in `metadata.user_id`; `CLAUDE_CODE_ATTRIBUTION_HEADER=0` leaves it out.",
+        },
+        {
+          kind: "paragraph",
+          text: "Also listed: `claude mcp get` now shows `[REDACTED]` for secret header and environment values, so scripts that read them get that text; results of background MCP tools over 50,000 characters are saved to a file, and a tool can raise the limit with `anthropic/maxResultSizeChars`; and `claude plugin validate` now reports files in a plugin's `bin/` folder as a note, so `--strict` no longer fails on them. The 2.1.346 entry lists no new mod API or hook event.",
+        },
+      ],
+      sources: [SOURCES.changelog],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346];
