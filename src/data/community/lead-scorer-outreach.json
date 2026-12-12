@@ -1,0 +1,56 @@
+{
+  "slug": "lead-scorer-outreach",
+  "name": "Lead Scorer Outreach",
+  "kind": "plugin",
+  "categories": ["integration", "workflow"],
+  "summary": "Connects Claude Code to Lead Scorer for market monitoring, LinkedIn scheduling, prospect qualification and tracking opportunities through close.",
+  "description": [
+    "The plugin bundles 32 skills with a connection to the hosted Lead Scorer MCP server. Claude Code opens the OAuth sign-in flow in the browser so the user can authorize access to their Lead Scorer workspace.",
+    "Monitor posts and comments on LinkedIn, X and Reddit, draft replies, schedule approved LinkedIn posts, qualify prospects against product criteria and track sales opportunities through closing. Drafts are prepared for review in Lead Scorer."
+  ],
+  "publisher": {
+    "name": "NYMPHAR.AI",
+    "url": "https://github.com/nymphar-ai",
+    "kind": "community"
+  },
+  "repositoryUrl": "https://github.com/nymphar-ai/lead-scorer-plugin/tree/main/plugins/lead-scorer-outreach",
+  "license": "UNLICENSED",
+  "availability": "installable",
+  "installCommands": [
+    "/plugin marketplace add nymphar-ai/lead-scorer-plugin",
+    "/plugin install lead-scorer-outreach@lead-scorer"
+  ],
+  "notice": "Uses the hosted Lead Scorer service and requires an authorized Lead Scorer account. Some enrichment tools consume credits.",
+  "details": [
+    {
+      "label": "Plugin id",
+      "value": "lead-scorer-outreach",
+      "isCommand": false
+    },
+    {
+      "label": "MCP server",
+      "value": "https://mcp.lead-scorer.com/mcp (Streamable HTTP with OAuth)",
+      "isCommand": false
+    }
+  ],
+  "guide": [],
+  "hooks": [],
+  "tags": ["marketing", "sales", "crm", "linkedin", "skills", "remote-mcp"],
+  "links": [
+    {
+      "label": "Installation instructions",
+      "url": "https://github.com/nymphar-ai/lead-scorer-plugin/blob/main/README.md#install-in-claude-code"
+    },
+    {
+      "label": "Source skills",
+      "url": "https://github.com/nymphar-ai/lead-scorer-plugin/tree/main/plugins/lead-scorer-outreach/skills"
+    }
+  ],
+  "stars": null,
+  "isFeatured": false,
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-12",
+    "sourceUrl": "https://github.com/nymphar-ai/lead-scorer-plugin/tree/main/plugins/lead-scorer-outreach"
+  }
+}
