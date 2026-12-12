@@ -1511,7 +1511,7 @@ const V2_1_346: Article = {
   slug: V2_1_346_SLUG,
   title: "v2.1.346: sandbox, hook scripts, OTEL",
   description:
-    "Claude Code v2.1.346 (December 11, 2026): auto mode checks hook script edits, a breaking Linux sandbox change, sandbox.allowNewRepositories and OpenTelemetry additions.",
+    "Claude Code v2.1.346 (December 11, 2026): auto mode checks hook script edits, a breaking Linux sandbox change, new sandbox and OpenTelemetry settings.",
   headline: "Claude Code v2.1.346: auto mode checks edits to hook scripts, the Linux sandbox uses your system bwrap and socat",
   publishedAt: "2026-12-12",
   updatedAt: "2026-12-12",
