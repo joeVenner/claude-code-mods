@@ -54,6 +54,7 @@ const V2_1_341_SLUG = "claude-code-2-1-341-sandbox-logins-pretooluse";
 const V2_1_345_SLUG = "claude-code-2-1-345-hook-model-auto-mode";
 const V2_1_346_SLUG = "claude-code-2-1-346-sandbox-bwrap-hook-scripts";
 const V2_1_347_SLUG = "claude-code-2-1-347-rm-guard-xargs-tls";
+const V2_1_348_SLUG = "claude-code-2-1-348-prompt-attachments-hooks";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1634,5 +1635,86 @@ const V2_1_347: Article = {
   ],
 };
 
+const V2_1_348: Article = {
+  slug: V2_1_348_SLUG,
+  title: "v2.1.348: prompt attachments, ui.offer",
+  description:
+    "Claude Code v2.1.348 (December 15, 2026): attachments in UserPromptSubmit hooks, ui.offer before prompt suggestions, and breaking runner git changes.",
+  headline: "Claude Code v2.1.348: UserPromptSubmit hooks see attachments, mods can decline prompt suggestions, and self-hosted runners get breaking git changes",
+  publishedAt: "2026-12-16",
+  updatedAt: "2026-12-16",
+  checkedAgainstVersion: "2.1.348",
+  relatedSlugs: [V2_1_347_SLUG, V2_1_346_SLUG],
+  sections: [
+    {
+      id: "hooks-and-mods",
+      title: "Hooks and mods",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the v2.1.348 changelog (December 15, 2026), `UserPromptSubmit` hooks now get `attachments` in their input: the images and documents sent with the prompt, with a file path for each image. See the [Hooks reference](https://code.claude.com/docs/en/hooks).",
+        },
+        {
+          kind: "paragraph",
+          text: "For mods, `ui.offer` now also fires before a prompt suggestion is generated, so a mod can decline it. Match `place: \"toast\"` to hear only toasts.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference, SOURCES.modsEvents],
+    },
+    {
+      id: "permissions-and-auto-mode",
+      title: "Permissions and auto mode",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The prompt shown after auto mode blocks a command now lets you allow commands with pipes or `&&` for the session, not just once. In `claude -p` and `dontAsk` mode, when a permission rule allows a program but not through `xargs`, Claude now runs the program directly instead of giving up. This follows the `xargs` change in [v2.1.347](/learn/articles/claude-code-2-1-347-rm-guard-xargs-tls/).",
+        },
+        {
+          kind: "paragraph",
+          text: "The changelog also lists fixes for auto mode blocking steps of a plan you had just approved, and for auto mode refusing the first edit to common project files such as `package.json` because your `PreToolUse` or `PermissionRequest` hooks mention them (a regression in 2.1.346). See [Choose a permission mode](https://code.claude.com/docs/en/permission-modes).",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.permissionModes],
+    },
+    {
+      id: "other-changes",
+      title: "Other changes to know",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "`/code-review` on Opus 5.5 and Fable below max effort now looks for missed bugs and hides minor findings; `--include-nits` or `--include-pre-existing` shows them.",
+            "Auto memory: `MEMORY.md` is no longer presented to Claude as instructions it must follow exactly. Put strict rules in `CLAUDE.md`.",
+            "With `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` set, `claude -p` restores a damaged `~/.claude.json` from its newest good backup instead of exiting.",
+            "In `claude -p` and piped runs, `!` shell lines in skills and commands that use piped arguments, beyond one plain word, are left for Claude to run. Pass arguments you trust in the prompt instead.",
+            "OpenTelemetry cost, token and API request data now names third-party plugins and their skills when you are signed in to Claude. Set `OTEL_LOG_TOOL_DETAILS=0` to keep those names out.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.codeReviewLocal],
+    },
+    {
+      id: "breaking",
+      title: "Breaking changes for self-hosted runners",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog marks four self-hosted runner changes as breaking. Check them before you update:",
+        },
+        {
+          kind: "list",
+          items: [
+            "`--nested-model-access` works as in 2.1.346: no nested model access under server-managed settings or Anthropic-managed git.",
+            "Git reads without workspace trust skip most of a clone's filters, though not plain Git LFS. Diffs can fail or show false edits, and partial clones may need a full fetch.",
+            "Those reads fail on a symlinked `.git/index` or `.git/objects` entry, and ask first for `git ls-remote`, after a prefix like `timeout` and on Windows.",
+            "If you use your own `git` wrapper, it must allow `--exec-path`, `rev-parse` and `config`, and pass on `PATH` and `GIT_*` variables.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347, V2_1_348];
