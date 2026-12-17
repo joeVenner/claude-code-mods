@@ -32,6 +32,8 @@ const SOURCES = {
   autoModeConfig: { label: "Configure auto mode", href: `${DOCS}/auto-mode-config` },
   managedSettings: { label: "Deploy managed settings", href: `${DOCS}/managed-settings` },
   sandboxing: { label: "Sandboxing", href: `${DOCS}/sandboxing` },
+  mcp: { label: "Connect Claude Code to tools via MCP", href: `${DOCS}/mcp` },
+  envVars: { label: "Environment variables", href: `${DOCS}/env-vars` },
   pluginsOrg: { label: "Manage plugins for your organization", href: `${DOCS}/plugins/org` },
 } as const satisfies Record<string, ArticleSource>;
 
@@ -55,6 +57,7 @@ const V2_1_345_SLUG = "claude-code-2-1-345-hook-model-auto-mode";
 const V2_1_346_SLUG = "claude-code-2-1-346-sandbox-bwrap-hook-scripts";
 const V2_1_347_SLUG = "claude-code-2-1-347-rm-guard-xargs-tls";
 const V2_1_348_SLUG = "claude-code-2-1-348-prompt-attachments-hooks";
+const V2_1_349_SLUG = "claude-code-2-1-349-mcp-events-sandbox-prompt";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1716,5 +1719,85 @@ const V2_1_348: Article = {
   ],
 };
 
+const V2_1_349: Article = {
+  slug: V2_1_349_SLUG,
+  title: "v2.1.349: MCP events, sandbox prompt",
+  description:
+    "Claude Code v2.1.349 (December 16, 2026): MCP event subscriptions in beta, a new sandbox network prompt, a higher subagent limit and breaking runner changes.",
+  headline: "Claude Code v2.1.349: MCP event subscriptions in beta, a sandbox network prompt that fails at once, a higher subagent limit and breaking runner changes",
+  publishedAt: "2026-12-17",
+  updatedAt: "2026-12-17",
+  checkedAgainstVersion: "2.1.351",
+  relatedSlugs: [V2_1_348_SLUG, V2_1_346_SLUG],
+  sections: [
+    {
+      id: "mcp-events",
+      title: "MCP events and new settings",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the v2.1.349 changelog (December 16, 2026), Claude Code can subscribe to events from MCP servers, such as a finished build, as an opt-in beta on Pro, Max and Ultra. The MCP page says events are in public beta and may change, need a local interactive terminal session with Code Mode off, and are turned on by starting Claude Code with `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`. It also warns to subscribe only to servers you trust, because an event can carry text written to steer Claude. See [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp).",
+        },
+        {
+          kind: "paragraph",
+          text: "The same release adds `CLAUDE_CODE_WEB_SEARCH_MODEL`, which picks the model that runs web searches and summarizes the results, and a built-in plugin named Claude Platform that searches the Claude API docs as you build. The changelog says it is on for Pro, Max and Ultra in interactive terminal sessions and can be turned off in `/plugin`. It also adds a sign-in prompt when an MCP server or a claude.ai connector asks for authentication during a tool call.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.mcp, SOURCES.envVars],
+    },
+    {
+      id: "sandbox",
+      title: "Sandbox changes",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The sandbox's network prompt changed. A command to a site you have not allowed now fails at once, and a card asks after the turn. `Ctrl+X O` allows the site for this session, `Ctrl+X Y` always, and Claude retries. See [Sandboxing](https://code.claude.com/docs/en/sandboxing).",
+        },
+        {
+          kind: "list",
+          items: [
+            "Sandboxed sessions on macOS and Linux now run shell startup files in an empty folder, so project-only aliases and functions do not load. Set `env` in settings for variables you need.",
+            "Sandboxed sessions ask before a Bash command that sets a variable runs outside the sandbox, or refuse it in `claude -p`, if your shell reads a startup file such as `.zshenv` for every command.",
+            "Sandbox paths that end in a space on macOS, Linux and WSL: `allowRead` and `allowWrite` open only that exact name, so remove stray spaces from them.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.sandboxing],
+    },
+    {
+      id: "permissions-and-hooks",
+      title: "Permissions, plugins and hooks",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "Claude's `git status`, `diff` and `log` now ask first, except in auto mode, where you trust only a folder inside the repository. Trust its top folder, or use `--add-dir ~` if it is your home.",
+            "Commands with a long `sleep` now run instead of being blocked, on every provider, and move to the background at their timeout or when you send a message. `PostToolUse` hooks get little or no output from such a command. `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this but turns off all background tasks.",
+            "Interactive sessions stop loading uninstalled plugins from a project's `enabledPlugins` when its `extraKnownMarketplaces` are set up. Install them, or run `/reload-plugins`.",
+            "Startup stops downloading a plugin from your own `enabledPlugins` when only the project declares its marketplace or the project sets custom environment variables. Run `claude plugin install`.",
+            "The default limit on subagents running at once went from 20 to 64, or 32 with 4 GB of memory or less. Set `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` to choose another.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.envVars, SOURCES.hooksReference],
+    },
+    {
+      id: "breaking",
+      title: "Breaking change for self-hosted runners",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog marks one self-hosted runner change as breaking: sessions without workspace trust now ignore a repository's agent named like a built-in one, such as `Explore`, along with its tool and turn limits. Rename the agent if you rely on it. `--release-idle-session-min` also now releases a session that waits at a nested subagent's permission prompt, so save uncommitted changes in a `post-session` hook.",
+        },
+        {
+          kind: "paragraph",
+          text: "Versions 2.1.350 and 2.1.351 (both December 16, 2026) list only bug fixes and reliability improvements.",
+        },
+      ],
+      sources: [SOURCES.changelog],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347, V2_1_348];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347, V2_1_348, V2_1_349];
