@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Added
 
+- An article on Claude Code v2.1.352 (December 17, 2026): `/code-review --stack`, deny and ask rules on one MCP tool parameter, the `pluginRedirects` managed setting, `sandbox.network.allowLocalPorts` and the breaking `/v1/messages` proxy, XAA removal and self-hosted runner changes, checked against v2.1.352 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.349 (December 16, 2026): MCP event subscriptions in beta, the sandbox network prompt that fails at once, the higher subagent limit, plugin loading changes and the breaking self-hosted runner agent change, checked against v2.1.351 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.348 (December 15, 2026): `attachments` in `UserPromptSubmit` hooks, `ui.offer` firing before prompt suggestions, auto mode prompt and `xargs` changes and the breaking self-hosted runner git changes, checked against v2.1.348 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.347 (December 14, 2026): `rm` refused on your home folder and system folders, Bash allow rules no longer covering `xargs`, stricter TLS certificate checks, `CLAUDE_CONFIG_DIR` no longer loading `~/.claude` instructions and `/eval-builder`, checked against v2.1.347 and citing Anthropic's docs per section.
