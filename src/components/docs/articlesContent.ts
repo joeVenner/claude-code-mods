@@ -58,6 +58,7 @@ const V2_1_346_SLUG = "claude-code-2-1-346-sandbox-bwrap-hook-scripts";
 const V2_1_347_SLUG = "claude-code-2-1-347-rm-guard-xargs-tls";
 const V2_1_348_SLUG = "claude-code-2-1-348-prompt-attachments-hooks";
 const V2_1_349_SLUG = "claude-code-2-1-349-mcp-events-sandbox-prompt";
+const V2_1_352_SLUG = "claude-code-2-1-352-review-stack-plugin-redirects";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1799,5 +1800,81 @@ const V2_1_349: Article = {
   ],
 };
 
+const V2_1_352: Article = {
+  slug: V2_1_352_SLUG,
+  title: "v2.1.352: /code-review --stack, redirects",
+  description:
+    "Claude Code v2.1.352 (December 17, 2026): /code-review --stack, MCP parameter rules, pluginRedirects, localhost ports and breaking proxy and runner changes.",
+  headline: "Claude Code v2.1.352: review stacked branches, rules on one MCP parameter, plugin redirects for organizations and breaking proxy and runner changes",
+  publishedAt: "2026-12-18",
+  updatedAt: "2026-12-18",
+  checkedAgainstVersion: "2.1.352",
+  relatedSlugs: [V2_1_349_SLUG, V2_1_348_SLUG],
+  sections: [
+    {
+      id: "review-and-permissions",
+      title: "Code review, permissions and plugins",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the v2.1.352 changelog (December 17, 2026), `/code-review --stack` reviews a branch and the branches it is stacked on in one run and groups findings by branch. With `--comment`, each finding goes to the pull request of its own branch. See [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local).",
+        },
+        {
+          kind: "list",
+          items: [
+            "Settings files accept deny and ask rules on one parameter of an MCP tool, for example `mcp__github__create_pull_request(repo:acme*)`.",
+            "The `pluginRedirects` managed setting lets an organization move users from a plugin to a vetted copy in a marketplace it manages. The changelog says the enabled state and non-secret options carry over.",
+            "Auto mode blocks a recursive delete that its safety check flags, even if an ask rule covers it. You can allow a blocked command once the rule's prompt opens.",
+            "`claude plugin list --json` shows `${user_config.*}` placeholders for a plugin's `.mcpb` or `.dxt` server.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.codeReviewLocal, SOURCES.mcp, SOURCES.pluginsOrg, SOURCES.managedSettings],
+    },
+    {
+      id: "sandbox-and-telemetry",
+      title: "Sandbox, telemetry and diff",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "`sandbox.network.allowLocalPorts` lets sandboxed commands on macOS connect to specific localhost ports. See [Sandboxing](https://code.claude.com/docs/en/sandboxing).",
+            "`OTEL_LOG_TOOL_NAMES` logs MCP, skill and plugin names, without tool inputs, in the `tool`, `skill_activated` and `plugin_loaded` OpenTelemetry events.",
+            "`/diff` gains tabs for your session's repositories, including those added with `/add-dir`, and works in sessions started in a folder that holds several repositories.",
+            "Fast mode (`/fast`) is available on Claude Models on Google Cloud (Anthropic managed), except in Claude Desktop, for Opus 5.5 and the newest Fable. It falls back to standard speed if refused.",
+            "`PostToolUse` hooks see an empty success, with no output, for a command moved to the background. `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this but turns off all background tasks.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.sandboxing, SOURCES.envVars, SOURCES.hooksReference],
+    },
+    {
+      id: "breaking",
+      title: "Breaking changes and removals",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The changelog marks these as breaking. Check them before you update:",
+        },
+        {
+          kind: "list",
+          items: [
+            "The experimental `CLAUDE_CODE_ENABLE_XAA` sign-in for MCP servers is removed (`claude mcp xaa`, `--xaa`, `oauth.xaa` and `xaaIdp`). Those servers now use normal OAuth sign-in in `/mcp`.",
+            "Pro, Max and Ultra sessions with custom certificate or TLS settings now send some model requests to paths under `/v1/messages/`. Proxy rules should match the `/v1/messages` prefix.",
+            "On January 5, 2027 or later, all paid subscriptions behind a proxy or custom CA will send some requests to paths under `/v1/messages/`. Match the `/v1/messages` prefix now.",
+            "Self-hosted runner log text changed: `may be severed` and `NOT reaching the child` are gone. Look for `WARNING` lines with `NOT delivered` or `never acked` and update your alerts.",
+            "On a self-hosted runner, `EnterWorktree` with workspace trust refuses a submodule or a repository the session did not start with. Use `cd`, or add `--add-dir <path>` in your wrapper.",
+          ],
+        },
+        {
+          kind: "paragraph",
+          text: "Versions 2.1.350 and 2.1.351 (both December 16, 2026) list only bug fixes and reliability improvements.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.mcp],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347, V2_1_348, V2_1_349];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347, V2_1_348, V2_1_349, V2_1_352];
