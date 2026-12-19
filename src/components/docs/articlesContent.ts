@@ -58,6 +58,7 @@ const V2_1_346_SLUG = "claude-code-2-1-346-sandbox-bwrap-hook-scripts";
 const V2_1_347_SLUG = "claude-code-2-1-347-rm-guard-xargs-tls";
 const V2_1_348_SLUG = "claude-code-2-1-348-prompt-attachments-hooks";
 const V2_1_349_SLUG = "claude-code-2-1-349-mcp-events-sandbox-prompt";
+const V2_1_353_SLUG = "claude-code-2-1-353-mcp-skills-ga-settings-overrides";
 const V2_1_352_SLUG = "claude-code-2-1-352-review-stack-plugin-redirects";
 
 const CODE_MODE: Article = {
@@ -1876,5 +1877,71 @@ const V2_1_352: Article = {
   ],
 };
 
+const V2_1_353: Article = {
+  slug: V2_1_353_SLUG,
+  title: "v2.1.353: MCP skills GA, hook overrides",
+  description:
+    "Claude Code v2.1.353 (December 18, 2026): MCP skills generally available, user settings overriding project ones, mcp_tool hook failures and asApp mod calls.",
+  headline: "Claude Code v2.1.353: skills from MCP servers are generally available, user settings override project hook switches and mcp_tool hooks can now block on failure",
+  publishedAt: "2026-12-19",
+  updatedAt: "2026-12-19",
+  checkedAgainstVersion: "2.1.353",
+  relatedSlugs: [V2_1_352_SLUG, MCP_SKILLS_SLUG],
+  sections: [
+    {
+      id: "settings-and-hooks",
+      title: "Settings, hooks and auto mode",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the v2.1.353 changelog (December 18, 2026), these changes affect how rules and hooks behave:",
+        },
+        {
+          kind: "list",
+          items: [
+            "Skills from MCP servers are now generally available. They were in beta; see the related article on skills from MCP servers.",
+            "`disableAllHooks`, `disableSkillShellExecution` and `\"skipWebFetchPreflight\": false` in user settings now override a project's `.claude/settings.json`, but not `settings.local.json`.",
+            "`mcp_tool` hooks block the guarded action in some cases when their server connection is lost. Set `\"onFailure\": \"continue\"` on the hook to let the action proceed.",
+            "Auto mode now sees the block rules from your settings (`permissions.deny`, `autoMode.soft_deny` and `autoMode.hard_deny`) on every provider. See [Configure auto mode](https://code.claude.com/docs/en/auto-mode-config).",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference, SOURCES.autoModeConfig, SOURCES.skills],
+    },
+    {
+      id: "mods-and-cli",
+      title: "Mods, CLI and installs",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "Mods: `$.mcp.call` takes an `{ asApp: true }` option for calling MCP tools marked app-only (`_meta.ui.visibility: [\"app\"]`), which stay hidden from the model. See the [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference).",
+            "`claude -p --output-format json` adds `earlier_results`, the answers of earlier turns when background work starts another turn.",
+            "`ctrl+x d` denies a blocked site or command and moves on to the next prompt.",
+            "`claude plugin disable --all` leaves built-in plugins that are on by default alone.",
+            "From January 6, 2027, native installs stay on their current version if a release channel moves back to a release before 2.1.353. `claude install <version>` still installs a specific version.",
+            "Claude Opus 4.1 retirement warnings: it retires on Bedrock on January 8, 2027 and was retired on Vertex on September 14, 2026. Use `/model` to switch.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.modsReference],
+    },
+    {
+      id: "breaking",
+      title: "Breaking changes",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "Self-hosted runner: git reads without workspace trust now fail on a split index (`git update-index --no-split-index` undoes this) and refuse to search submodules.",
+            "With `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`, `x-api-key` is now set on requests only by `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header. Set one if your proxy returns 401.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.envVars],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347, V2_1_348, V2_1_349, V2_1_352];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347, V2_1_348, V2_1_349, V2_1_352, V2_1_353];
