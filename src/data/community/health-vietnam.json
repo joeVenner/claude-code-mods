@@ -1,0 +1,99 @@
+{
+  "slug": "health-vietnam",
+  "name": "Health Vietnam",
+  "kind": "plugin",
+  "categories": [
+    "integration"
+  ],
+  "summary": "5 clinical and nutrition Agent Skills (SKILL.md) paired with a zero-auth Streamable HTTP Remote MCP server across 8 live languages.",
+  "description": [
+    "Health Vietnam is a Claude Code plugin and skill pack combining 5 pure-Markdown Agent Skills (medical-qa-research, lab-result-interpreter, nutrition-and-diet-planner, maternal-and-family-wellness, and sea-multilingual-health-navigator) with a zero-auth Streamable HTTP Remote MCP server.",
+    "Its MCP server exposes 5 read-only tools (search_medical_guides, calculate_health_metric, get_clinical_methodology, list_health_topics, get_medical_knowledge_graph) covering 37 stateless clinical calculators (including WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, and HbA1c ADAG) and an evidence-based medical reference directory across 8 live languages (vi, en, zh, th, id, lo, km, my) and 7 gateway locales.",
+    "All outputs include canonical citations and non-diagnostic disclaimers. It is a community listing, not made or endorsed by Anthropic."
+  ],
+  "publisher": {
+    "name": "Health Vietnam",
+    "url": "https://github.com/healthvietnam",
+    "kind": "community"
+  },
+  "repositoryUrl": "https://github.com/healthvietnam/healthvietnam.com",
+  "license": "CC-BY-4.0",
+  "availability": "installable",
+  "installCommands": [
+    "/plugin marketplace add healthvietnam/healthvietnam.com",
+    "/plugin install health-vietnam@healthvietnam-skills"
+  ],
+  "notice": "Informational and educational reference only, not medical diagnosis or treatment; skill corpus is CC-BY-4.0 while the hosted MCP endpoint is a public zero-auth service.",
+  "details": [
+    {
+      "label": "Skills",
+      "value": "medical-qa-research, lab-result-interpreter, nutrition-and-diet-planner, maternal-and-family-wellness, sea-multilingual-health-navigator",
+      "isCommand": false
+    },
+    {
+      "label": "Remote MCP",
+      "value": "Streamable HTTP (zero-auth) exposing 5 read-only clinical and knowledge tools",
+      "isCommand": false
+    },
+    {
+      "label": "Download the source",
+      "value": "git clone https://github.com/healthvietnam/healthvietnam.com",
+      "isCommand": true
+    }
+  ],
+  "guide": [
+    {
+      "title": "Set up",
+      "paragraphs": [
+        "Register the plugin marketplace and install health-vietnam, or add the Remote MCP server in Claude Code over HTTP pointing to the hosted endpoint documented in the repository README."
+      ],
+      "commands": [
+        "/plugin marketplace add healthvietnam/healthvietnam.com",
+        "/plugin install health-vietnam@healthvietnam-skills"
+      ]
+    },
+    {
+      "title": "Download the source",
+      "paragraphs": [
+        "The repository holds the five SKILL.md directories, Claude Code plugin manifests, Cursor rule, prompt pack, and 15-language reference corpus."
+      ],
+      "commands": [
+        "git clone https://github.com/healthvietnam/healthvietnam.com"
+      ]
+    }
+  ],
+  "hooks": [],
+  "tags": [
+    "skills",
+    "mcp",
+    "healthcare",
+    "clinical-calculators",
+    "nutrition",
+    "multilingual"
+  ],
+  "links": [
+    {
+      "label": "README",
+      "url": "https://github.com/healthvietnam/healthvietnam.com/blob/main/README.md"
+    },
+    {
+      "label": "Skills Guide",
+      "url": "https://github.com/healthvietnam/healthvietnam.com/blob/main/skills/README.md"
+    },
+    {
+      "label": "MCP Setup",
+      "url": "https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md"
+    },
+    {
+      "label": "LICENSE",
+      "url": "https://github.com/healthvietnam/healthvietnam.com/blob/main/LICENSE"
+    }
+  ],
+  "stars": null,
+  "isFeatured": false,
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-16",
+    "sourceUrl": "https://github.com/healthvietnam/healthvietnam.com"
+  }
+}
