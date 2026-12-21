@@ -8,7 +8,7 @@
   "summary": "5 clinical and nutrition Agent Skills (SKILL.md) paired with a zero-auth Streamable HTTP Remote MCP server across 8 live languages.",
   "description": [
     "Health Vietnam is a Claude Code plugin and skill pack combining 5 pure-Markdown Agent Skills (medical-qa-research, lab-result-interpreter, nutrition-and-diet-planner, maternal-and-family-wellness, and sea-multilingual-health-navigator) with a zero-auth Streamable HTTP Remote MCP server.",
-    "Its MCP server exposes 5 read-only tools (search_medical_guides, calculate_health_metric, get_clinical_methodology, list_health_topics, get_medical_knowledge_graph) covering 37 stateless clinical calculators (including WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, and HbA1c ADAG) and an evidence-based medical reference directory across 8 live languages (vi, en, zh, th, id, lo, km, my) and 7 gateway locales.",
+    "Its MCP server exposes 12 read-only tools (including search_medical_guides, recommend_clinical_tools, calculate_health_metric, get_clinical_methodology, get_health_quiz_methodology, list_health_topics, and get_medical_knowledge_graph) covering 60 stateless clinical calculators & screeners (WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, AHA PREVENT 2024, FIB-4, HbA1c ADAG, Sampson-NIH 2020 lipids, and more), 52 interactive health quiz methodologies, and a health reference directory across 8 live languages (vi, en, zh, th, id, lo, km, my) and 7 gateway locales.",
     "All outputs include canonical citations and non-diagnostic disclaimers. It is a community listing, not made or endorsed by Anthropic."
   ],
   "publisher": {
@@ -23,7 +23,7 @@
     "/plugin marketplace add healthvietnam/healthvietnam.com",
     "/plugin install health-vietnam@healthvietnam-skills"
   ],
-  "notice": "Informational and educational reference only, not medical diagnosis or treatment; skill corpus is CC-BY-4.0 while the hosted MCP endpoint is a public zero-auth service.",
+  "notice": "Informational and educational reference only, not medical diagnosis or treatment. Installing the plugin connects Claude Code to the hosted server at https://healthvietnam.com/mcp, so the questions and calculator inputs Claude sends to its tools, such as lab values, go to that server. The skill corpus is CC-BY-4.0.",
   "details": [
     {
       "label": "Skills",
@@ -32,7 +32,7 @@
     },
     {
       "label": "Remote MCP",
-      "value": "Streamable HTTP (zero-auth) exposing 5 read-only clinical and knowledge tools",
+      "value": "Streamable HTTP (zero-auth) exposing 12 read-only clinical, quiz methodology, directory, and knowledge tools",
       "isCommand": false
     },
     {
@@ -93,7 +93,7 @@
   "isFeatured": false,
   "verification": {
     "status": "verified",
-    "checkedAt": "2026-12-16",
+    "checkedAt": "2026-12-21",
     "sourceUrl": "https://github.com/healthvietnam/healthvietnam.com"
   }
 }
