@@ -34,6 +34,8 @@ const SOURCES = {
   sandboxing: { label: "Sandboxing", href: `${DOCS}/sandboxing` },
   mcp: { label: "Connect Claude Code to tools via MCP", href: `${DOCS}/mcp` },
   envVars: { label: "Environment variables", href: `${DOCS}/env-vars` },
+  modelConfig: { label: "Model configuration", href: `${DOCS}/model-config` },
+  fastMode: { label: "Speed up responses with fast mode", href: `${DOCS}/fast-mode` },
   pluginsOrg: { label: "Manage plugins for your organization", href: `${DOCS}/plugins/org` },
 } as const satisfies Record<string, ArticleSource>;
 
@@ -59,6 +61,7 @@ const V2_1_347_SLUG = "claude-code-2-1-347-rm-guard-xargs-tls";
 const V2_1_348_SLUG = "claude-code-2-1-348-prompt-attachments-hooks";
 const V2_1_349_SLUG = "claude-code-2-1-349-mcp-events-sandbox-prompt";
 const V2_1_353_SLUG = "claude-code-2-1-353-mcp-skills-ga-settings-overrides";
+const V2_1_354_SLUG = "claude-code-2-1-354-opus-sonnet-5-6-models";
 const V2_1_352_SLUG = "claude-code-2-1-352-review-stack-plugin-redirects";
 
 const CODE_MODE: Article = {
@@ -1943,5 +1946,78 @@ const V2_1_353: Article = {
   ],
 };
 
+const V2_1_354: Article = {
+  slug: V2_1_354_SLUG,
+  title: "v2.1.354: Opus 5.6 and Sonnet 5.6",
+  description:
+    "Claude Code v2.1.354 (December 21, 2026): Opus 5.6 and Sonnet 5.6 become defaults, effort resets to medium and mcp_tool hooks now retry.",
+  headline: "Claude Code v2.1.354: Opus 5.6 and Sonnet 5.6 become the default models, effort restarts at medium and mcp_tool hooks retry instead of blocking",
+  publishedAt: "2026-12-22",
+  updatedAt: "2026-12-22",
+  checkedAgainstVersion: "2.1.355",
+  relatedSlugs: [V2_1_353_SLUG, V2_1_352_SLUG],
+  sections: [
+    {
+      id: "models",
+      title: "New default models",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the v2.1.354 changelog (December 21, 2026), Claude Code added two models. v2.1.355 (December 22, 2026) lists only bug fixes and reliability improvements.",
+        },
+        {
+          kind: "list",
+          items: [
+            "Claude Opus 5.6 (`claude-opus-5-6`) is now the default Opus model on most plans and providers, with 1M context at $4 and $20 per Mtok.",
+            "Claude Sonnet 5.6 (`claude-sonnet-5-6`) is now the default Sonnet model on most plans and providers, with 1M context at $2 and $10 per Mtok.",
+            "Opus 5.5 and Sonnet 5.5 picks saved to your account move to 5.6 (on Enterprise, once an admin allows it). Model IDs in settings stay. To go back, use `/model claude-opus-5-5`.",
+            "Effort starts at medium on both 5.6 models. A level or auto-compact window saved for Opus 5.5 or Sonnet 5.5 does not carry over, so set it again with `/effort` or `/autocompact`.",
+            "On Enterprise plans, both 5.6 models are off at first and an admin can turn them on. Until then the default stays on Opus 5.5.",
+            "The default Opus now requires data retention, unless your organization is confirmed for zero data retention with it. To stay on Opus 5.5, set `ANTHROPIC_DEFAULT_OPUS_MODEL`.",
+            "Fast mode is added for Opus 5.6 on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud (Anthropic managed). New sessions with fast mode on stay on Opus 5.5 where Opus 5.6 cannot run fast.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.modelConfig, SOURCES.fastMode],
+    },
+    {
+      id: "providers",
+      title: "Providers and gateways",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "Opus 5.6 and Sonnet 5.6 are not yet available on Amazon Bedrock's Mantle endpoint (`bedrock-mantle`). Bedrock stays on an older Opus and Sonnet in the EU, Japan and Australia while they have no 5.6 profile.",
+            "On Google Cloud's Agent Platform and most Bedrock regions, Opus and Sonnet moved to 5.6. With no quota, requests fail or hang, so set `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`.",
+            "The default model on Microsoft Foundry is now Sonnet 5.6. Deploy `claude-sonnet-5-6`, or point `ANTHROPIC_DEFAULT_SONNET_MODEL` at a model you have deployed.",
+            "The Claude apps gateway stays on the 5.5 models: `auto_include_builtin_models` leaves out the 5.6 models until an admin lists them under `models`.",
+            "Self-hosted runner: without access or quota to the new defaults, sessions can fail, hang or switch model. Set both `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`.",
+            "Breaking: on `sonnet`, Sonnet 5.6 gives an error if `CLAUDE_CODE_EXTRA_BODY` sets thinking to `disabled` or `between_tools`. Drop that setting, or pin Sonnet 5.5, which accepts `between_tools`.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.modelConfig, SOURCES.envVars],
+    },
+    {
+      id: "hooks-and-sandbox",
+      title: "Hooks, sandbox and plugins",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "`mcp_tool` hooks now retry, so they may run twice, instead of blocking when their server restarts or its connection keeps dropping. Set `\"onFailure\": \"block\"` to block if the retry fails. This changes the behavior described in the v2.1.353 article.",
+            "`SubagentStop` hooks can no longer block structured output or read it in `last_assistant_message` (added in 2.1.353, reverted). Use a `PreToolUse` hook on `StructuredOutput`.",
+            "Managed `PostToolUse` hooks: a failed tool call stays an error when they rewrite its output, so they cannot turn it into a success.",
+            "New `sandbox.filesystem.ask` setting lists paths that sandboxed commands cannot open until you allow them on a prompt. See [Sandboxing](https://code.claude.com/docs/en/sandboxing).",
+            "Plugins installed from npm need npm 7 or later. A wrapper around `npm` has to pass on `NODE_OPTIONS` and stay in the same folder.",
+            "@-mentions leave out some symlinks that lead outside the project. To attach one, add a `Read` allow rule for the file it leads to.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.hooksReference, SOURCES.sandboxing, SOURCES.managedSettings],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347, V2_1_348, V2_1_349, V2_1_352, V2_1_353];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347, V2_1_348, V2_1_349, V2_1_352, V2_1_353, V2_1_354];
