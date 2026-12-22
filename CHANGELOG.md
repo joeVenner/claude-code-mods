@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Added
 
+- An article on Claude Code v2.1.354 (December 21, 2026): Opus 5.6 and Sonnet 5.6 becoming the default models, effort restarting at medium, provider and gateway changes, `mcp_tool` hooks that retry, `sandbox.filesystem.ask` and the breaking Sonnet 5.6 thinking setting, checked against v2.1.355 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.353 (December 18, 2026): skills from MCP servers now generally available, user settings overriding project `disableAllHooks`, `mcp_tool` hooks that block when their server is lost, `$.mcp.call` with `asApp` and the breaking self-hosted runner and `x-api-key` changes, checked against v2.1.353 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.352 (December 17, 2026): `/code-review --stack`, deny and ask rules on one MCP tool parameter, the `pluginRedirects` managed setting, `sandbox.network.allowLocalPorts` and the breaking `/v1/messages` proxy, XAA removal and self-hosted runner changes, checked against v2.1.352 and citing Anthropic's docs per section.
 - An article on Claude Code v2.1.349 (December 16, 2026): MCP event subscriptions in beta, the sandbox network prompt that fails at once, the higher subagent limit, plugin loading changes and the breaking self-hosted runner agent change, checked against v2.1.351 and citing Anthropic's docs per section.
