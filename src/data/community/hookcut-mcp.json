@@ -1,0 +1,62 @@
+{
+  "slug": "hookcut-mcp",
+  "name": "Hookcut",
+  "kind": "mcp-server",
+  "categories": ["workflow"],
+  "summary": "Turns long videos into captioned, branded vertical clips on your own machine: Claude picks the moments, Hookcut cuts them.",
+  "description": [
+    "Hookcut is an MCP server that turns long videos such as podcasts, interviews, talks, streams and product demos into captioned, branded vertical clips. Claude reads the transcript and chooses the moments; Hookcut does the editing locally, without uploading your video and with no watermark.",
+    "Cuts snap to whole words, pauses over 0.5 s and filler words are removed, and each shot is reframed (track, split or fit). It offers 7 animated caption styles, brand kits, a hook title, four aspect ratios, a contact sheet after every render and multi-segment clips.",
+    "The repository also ships six Claude Code skills (hookcut-clip, hookcut-variations, hookcut-repurpose, hookcut-supercut, hookcut-effects and hookcut-brand) and a plugin bundle under plugin/. Installing needs uv and ffmpeg with libass on PATH. It is a community listing, not made or endorsed by Anthropic."
+  ],
+  "publisher": {
+    "name": "CancelYourSaaS",
+    "url": "https://github.com/CancelYourSaas",
+    "kind": "community"
+  },
+  "repositoryUrl": "https://github.com/CancelYourSaas/hookcut-mcp",
+  "license": "MIT",
+  "availability": "source-only",
+  "installCommands": [],
+  "notice": "Needs uv and ffmpeg with libass on PATH. The first start installs Python dependencies and can take a minute or two, longer than an MCP client may wait; run the command once in a terminal until it is idle, then stop it. The optional generate_shot tool is paid: it needs a FAL_KEY and sends one frame of your video and a prompt to fal.ai (about $0.20 to $0.40 per 5 s shot).",
+  "details": [
+    { "label": "Transport", "value": "Local, stdio", "isCommand": false },
+    { "label": "Tools", "value": "ingest, transcript, preview, render_clips, generate_shot, hf_catalog, styles, save_brand", "isCommand": false },
+    { "label": "npm package", "value": "@cancelyoursaas/hookcut-mcp", "isCommand": false }
+  ],
+  "guide": [
+    {
+      "title": "Set up",
+      "paragraphs": [
+        "Add it to Claude Code as an MCP server named hookcut using claude mcp add, which runs npx -y @cancelyoursaas/hookcut-mcp. Install uv first, and have ffmpeg with libass on PATH; yt-dlp is optional and only used for URLs.",
+        "The npm package bundles the Python source and runs it with uvx, which fetches Python 3.11 or newer if needed. The first start installs the Python dependencies (faster-whisper, OpenCV and others), so run the npx command once in a terminal, wait until it sits idle waiting for input, then press Ctrl+C. After that it starts quickly.",
+        "The plugin/ folder is a Claude plugin bundle (.claude-plugin/plugin.json and .mcp.json) that registers the same server and adds the six hookcut-* skills. The README has the full install and environment-variable details."
+      ],
+      "commands": []
+    },
+    {
+      "title": "Download the source",
+      "paragraphs": [
+        "The repository holds the server source, the six skills under skills/, the plugin bundle under plugin/ and the tests."
+      ],
+      "commands": [
+        "git clone https://github.com/CancelYourSaas/hookcut-mcp"
+      ]
+    }
+  ],
+  "hooks": [],
+  "tags": ["mcp", "video", "shorts", "captions", "clips", "claude-code-skills"],
+  "links": [
+    {
+      "label": "README",
+      "url": "https://github.com/CancelYourSaas/hookcut-mcp/blob/main/README.md"
+    }
+  ],
+  "stars": null,
+  "isFeatured": false,
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-15",
+    "sourceUrl": "https://github.com/CancelYourSaas/hookcut-mcp"
+  }
+}
